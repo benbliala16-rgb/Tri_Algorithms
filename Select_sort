@@ -2,20 +2,21 @@ from numpy import array
 def tri_selection(t,N):
     
     j = 0
-    d = 0
-    while not(j == (N // 2)):
-        min = t[d]
-        for i in range(d,N):
+    pos_min = 0
+    while not(j == N-1 ):
+        min = t[j]
+        pos_min = j
+        for i in range(j+ 1,N):
             if t[i] < min:
                 min = t[i]
                 pos_min = i
-        t[pos_min] = t[j]
-        t[j] = min
+        x = t[j]
+        t[j] = t[pos_min]
+        t[pos_min] = x
         j = j + 1
-        d = d + 1
        
-t = array([5,1,8,4,2])   
-N = 5
+N=5
+t = array([int()]*N)  
 tri_selection(t,N)         
 print(t)
     
